@@ -1,0 +1,537 @@
+// Conteudo.java
+public abstract class Conteudo {
+    protected int id;
+    protected String titulo;
+    protected double duracao; // em minutos (ou conforme o diagrama)
+
+    public Conteudo(int id, String titulo, double duracao) {
+        this.id = id;
+        this.titulo = titulo;
+        this.duracao = duracao;
+    }
+
+    public int getId() { return id; }
+    public String getTitulo() { return titulo; }
+    public double getDuracao() { return duracao; }
+
+    public void setId(int id) { this.id = id; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public void setDuracao(double duracao) { this.duracao = duracao; }
+
+    public abstract void reproduzir(); // método genérico para reproduzir/ouvir/tocar
+}
+
+// Musica.java
+public class Musica extends Conteudo {
+    private Artista artista;
+    private Album album;
+
+    public Musica(int id, String titulo, double duracao, Artista artista, Album album) {
+        super(id, titulo, duracao);
+        this.artista = artista;
+        this.album = album;
+    }
+
+    public Artista getArtista() { return artista; }
+    public Album getAlbum() { return album; }
+
+    @Override
+    public void reproduzir() {
+        tocar();
+    }
+
+    public void tocar() {
+        System.out.println("Tocando música: " + titulo + " por " + (artista != null ? artista.getNome() : "Artista desconhecido"));
+    }
+}
+
+// Podcast.java
+public class Podcast extends Conteudo {
+    private Apresentador apresentador;
+    private int episodios;
+
+    public Podcast(int id, String titulo, double duracao, Apresentador apresentador, int episodios) {
+        super(id, titulo, duracao);
+        this.apresentador = apresentador;
+        this.episodios = episodios;
+    }
+
+    public Apresentador getApresentador() { return apresentador; }
+    public int getEpisodios() { return episodios; }
+
+    @Override
+    public void reproduzir() {
+        ouvir();
+    }
+
+    public void ouvir() {
+        System.out.println("Ouvindo podcast: " + titulo + " apresentado por " + (apresentador != null ? apresentador.getNome() : "Apresentador desconhecido"));
+    }
+}
+
+// Audiobook.java
+public class Audiobook extends Conteudo {
+    private Narrador narrador;
+    private int capitulos;
+
+    public Audiobook(int id, String titulo, double duracao, Narrador narrador, int capitulos) {
+        super(id, titulo, duracao);
+        this.narrador = narrador;
+        this.capitulos = capitulos;
+    }
+
+    public Narrador getNarrador() { return narrador; }
+    public int getCapitulos() { return capitulos; }
+
+    @Override
+    public void reproduzir() {
+        ouvir();
+    }
+
+    public void ouvir() {
+        System.out.println("Ouvindo audiobook: " + titulo + " narrado por " + (narrador != null ? narrador.getNome() : "Narrador desconhecido"));
+    }
+}
+
+// Usuario.java
+public class Usuario {
+    protected int id;
+    protected String nome;
+    protected String email;
+
+    public Usuario(int id, String nome, String email) {
+        this.id = id;
+        this.nome = nome;
+        this.email = email;
+    }
+
+    public int getId() { return id; }
+    public String getNome() { return nome; }
+    public String getEmail() { return email; }
+
+    public void setId(int id) { this.id = id; }
+    public void setNome(String nome) { this.nome = nome; }
+    public void setEmail(String email) { this.email = email; }
+
+    public void exibirInfo() {
+        System.out.println("Usuário: " + nome + " (id: " + id + ", email: " + email + ")");
+    }
+}
+
+// UsuarioGratuito.java
+public class UsuarioGratuito extends Usuario {
+    private boolean temPublicidade;
+
+    public UsuarioGratuito(int id, String nome, String email, boolean temPublicidade) {
+        super(id, nome, email);
+        this.temPublicidade = temPublicidade;
+    }
+
+    public boolean isTemPublicidade() { return temPublicidade; }
+    public void setTemPublicidade(boolean temPublicidade) { this.temPublicidade = temPublicidade; }
+
+    @Override
+    public void exibirInfo() {
+        System.out.println("Usuário Gratuito: " + nome + " (id: " + id + ") - Publicidade: " + (temPublicidade ? "Sim" : "Não"));
+    }
+
+    public void ouvirAnuncio() {
+        System.out.println(nome + " está ouvindo um anúncio...");
+    }
+}
+
+// UsuarioPremium.java
+public class UsuarioPremium extends Usuario {
+    private double precoAssinatura;
+
+    public UsuarioPremium(int id, String nome, String email, double precoAssinatura) {
+        super(id, nome, email);
+        this.precoAssinatura = precoAssinatura;
+    }
+
+    public double getPrecoAssinatura() { return precoAssinatura; }
+    public void setPrecoAssinatura(double precoAssinatura) { this.precoAssinatura = precoAssinatura; }
+
+    @Override
+    public void exibirInfo() {
+        System.out.println("Usuário Premium: " + nome + " (id: " + id + ") - Assinatura: R$ " + precoAssinatura);
+    }
+
+    public void baixar(String item) {
+        System.out.println(nome + " baixou: " + item);
+    }
+}
+
+// UsuarioFamilia.java
+public class UsuarioFamilia extends Usuario {
+    private int membros;
+
+    public UsuarioFamilia(int id, String nome, String email, int membros) {
+        super(id, nome, email);
+        this.membros = membros;
+    }
+
+    public int getMembros() { return membros; }
+    public void setMembros(int membros) { this.membros = membros; }
+
+    @Override
+    public void exibirInfo() {
+        System.out.println("Usuário Família: " + nome + " (id: " + id + ") - Membros: " + membros);
+    }
+
+    public void adicionarMembro() {
+        membros++;
+        System.out.println("Novo membro adicionado. Total agora: " + membros);
+    }
+}
+
+// Artista.java
+public class Artista extends Usuario {
+    private String estilo;
+
+    public Artista(int id, String nome, String email, String estilo) {
+        super(id, nome, email);
+        this.estilo = estilo;
+    }
+
+    public String getEstilo() { return estilo; }
+    public void setEstilo(String estilo) { this.estilo = estilo; }
+
+    @Override
+    public void exibirInfo() {
+        System.out.println("Artista: " + nome + " (id: " + id + ") - Estilo: " + estilo);
+    }
+
+    public void publicarConteudo() {
+        System.out.println("Artista " + nome + " publicou um novo conteúdo!");
+    }
+}
+
+// Narrador.java
+public class Narrador extends Usuario {
+    private String estiloNarracao;
+
+    public Narrador(int id, String nome, String email, String estiloNarracao) {
+        super(id, nome, email);
+        this.estiloNarracao = estiloNarracao;
+    }
+
+    public String getEstiloNarracao() { return estiloNarracao; }
+
+    @Override
+    public void exibirInfo() {
+        System.out.println("Narrador: " + nome + " (id: " + id + ") - Estilo: " + estiloNarracao);
+    }
+
+    public void narrar() {
+        System.out.println(nome + " está narrando...");
+    }
+}
+
+// Apresentador.java
+public class Apresentador extends Usuario {
+    private String tema;
+
+    public Apresentador(int id, String nome, String email, String tema) {
+        super(id, nome, email);
+        this.tema = tema;
+    }
+
+    public String getTema() { return tema; }
+
+    @Override
+    public void exibirInfo() {
+        System.out.println("Apresentador: " + nome + " (id: " + id + ") - Tema: " + tema);
+    }
+
+    public void apresentar() {
+        System.out.println(nome + " está apresentando um episódio sobre " + tema);
+    }
+}
+
+// Album.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Album {
+    private String titulo;
+    private int ano;
+    private List<String> faixas = new ArrayList<>();
+
+    public Album(String titulo, int ano) {
+        this.titulo = titulo;
+        this.ano = ano;
+    }
+
+    public String getTitulo() { return titulo; }
+    public int getAno() { return ano; }
+
+    public void addMusica(String nomeMusica) {
+        faixas.add(nomeMusica);
+        System.out.println("Música '" + nomeMusica + "' adicionada ao álbum '" + titulo + "'");
+    }
+
+    public void exibirInfo() {
+        System.out.println("Álbum: " + titulo + " (" + ano + ")");
+        if (faixas.isEmpty()) {
+            System.out.println("  - Sem faixas cadastradas");
+        } else {
+            for (int i = 0; i < faixas.size(); i++) {
+                System.out.println("  " + (i + 1) + ". " + faixas.get(i));
+            }
+        }
+    }
+}
+
+// Playlist.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Playlist {
+    private Usuario criador;
+    private int capacidade;
+    private List<Conteudo> conteudos = new ArrayList<>();
+
+    public Playlist(Usuario criador, int capacidade) {
+        this.criador = criador;
+        this.capacidade = capacidade;
+    }
+
+    public void adicionar(Conteudo c) {
+        if (conteudos.size() < capacidade) {
+            conteudos.add(c);
+            System.out.println("Conteúdo '" + c.getTitulo() + "' adicionado à playlist.");
+        } else {
+            System.out.println("Playlist cheia!");
+        }
+    }
+
+    public void reproduzir() {
+        System.out.println("Reproduzindo playlist criada por " + (criador != null ? criador.getNome() : "desconhecido"));
+        if (conteudos.isEmpty()) {
+            System.out.println("Playlist vazia — reproduzindo itens padrão/aleatórios...");
+        } else {
+            for (Conteudo c : conteudos) {
+                c.reproduzir();
+            }
+        }
+    }
+}
+
+// Historico.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Historico {
+    private String descricao;
+    private List<String> itens = new ArrayList<>();
+
+    public Historico(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public void adicionar(String item) {
+        itens.add(item);
+    }
+
+    public void exibir() {
+        System.out.println(descricao);
+        if (itens.isEmpty()) {
+            System.out.println("  - Nenhum item no histórico.");
+        } else {
+            for (String it : itens) System.out.println("  - " + it);
+        }
+    }
+}
+
+// Pagamento.java
+public class Pagamento {
+    private String metodo;
+    private double valor;
+
+    public Pagamento(String metodo, double valor) {
+        this.metodo = metodo;
+        this.valor = valor;
+    }
+
+    public String getMetodo() { return metodo; }
+    public double getValor() { return valor; }
+
+    public void processar() {
+        System.out.println("Processando pagamento via " + metodo + " no valor de R$ " + valor);
+        // Aqui poderia ter integração com gateway
+        System.out.println("Pagamento processado com sucesso.");
+    }
+}
+
+// Assinatura.java
+public class Assinatura {
+    private String tipo;
+    private double preco;
+
+    public void setTipo(String tipo) { this.tipo = tipo; }
+    public void setPreco(double preco) { this.preco = preco; }
+
+    public String getTipo() { return tipo; }
+    public double getPreco() { return preco; }
+
+    public void exibir() {
+        System.out.println("Assinatura: " + tipo + " - R$ " + preco);
+    }
+}
+
+// Avaliacao.java
+public class Avaliacao {
+    private String texto;
+    private int nota; // 1 a 5
+
+    public Avaliacao(String texto, int nota) {
+        this.texto = texto;
+        this.nota = nota;
+    }
+
+    public void avaliar() {
+        System.out.println("Avaliação: " + texto + " - Nota: " + nota + "/5");
+    }
+}
+
+// Comentario.java
+public class Comentario {
+    private String texto;
+    private Usuario usuario;
+
+    public Comentario(String texto, Usuario usuario) {
+        this.texto = texto;
+        this.usuario = usuario;
+    }
+
+    public String getTexto() { return texto; }
+    public Usuario getUsuario() { return usuario; }
+}
+
+// Genero.java
+public class Genero {
+    private String nome;
+
+    public Genero(String nome) {
+        this.nome = nome;
+    }
+
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+}
+
+// Recomendacao.java
+public class Recomendacao {
+    private String descricao;
+
+    public Recomendacao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public void sugerir() {
+        System.out.println("Recomendação: " + descricao);
+    }
+}
+
+// Main.java
+public class Main {
+    public static void main(String[] args) throws Exception {
+        System.out.println("Iniciando aplicativo de streaming de áudio");
+
+        // Criando usuários
+        UsuarioGratuito usuarioGratuito = new UsuarioGratuito(1, "João", "joao@email.com", true);
+        UsuarioPremium usuarioPremium = new UsuarioPremium(2, "Maria", "maria@email.com", 19.90);
+        UsuarioFamilia usuarioFamilia = new UsuarioFamilia(3, "Família Silva", "familia@email.com", 4);
+
+        // Criando artistas, narradores e apresentadores
+        Artista artista = new Artista(4, "Roberto Carlos", "roberto@email.com", "MPB");
+        Narrador narrador = new Narrador(5, "Carlos Alberto", "carlos@email.com", "Dramático");
+        Apresentador apresentador = new Apresentador(6, "Ana Paula", "ana@email.com", "Tech Talk");
+
+        // Exibindo informações dos usuários
+        System.out.println("\n--- Informações dos Usuários ---");
+        usuarioGratuito.exibirInfo();
+        usuarioPremium.exibirInfo();
+        usuarioFamilia.exibirInfo();
+        artista.exibirInfo();
+        narrador.exibirInfo();
+        apresentador.exibirInfo();
+
+        // Criando álbuns
+        Album album1 = new Album("Grandes Sucessos", 2022);
+        Album album2 = new Album("Novidades", 2023);
+
+        // Criando conteúdos
+        Musica musica = new Musica(1, "Emoções", 4.5, artista, album1);
+        Podcast podcast = new Podcast(2, "Tecnologia Hoje", 45.0, apresentador, 10);
+        Audiobook audiobook = new Audiobook(3, "O Poder do Hábito", 360.0, narrador, 12);
+
+        // Adicionando músicas ao álbum2
+        album2.addMusica("Lançamento 1");
+        album2.addMusica("Lançamento 2");
+
+        // Manipulando conteúdos
+        System.out.println("\n--- Manipulação de Conteúdos ---");
+        musica.tocar();
+        podcast.ouvir();
+        audiobook.ouvir();
+
+        // Criando e manipulando playlists
+        System.out.println("\n--- Playlists e Histórico ---");
+        Playlist playlist = new Playlist(apresentador, 5);
+        // adiciona conteúdo real à playlist
+        playlist.adicionar(musica);
+        playlist.adicionar(podcast);
+        playlist.reproduzir();
+
+        Historico historico = new Historico("Músicas ouvidas recentemente");
+        historico.adicionar(musica.getTitulo());
+        historico.exibir();
+
+        // Adicionando músicas ao álbum
+        album1.addMusica("Detalhes");
+        album1.addMusica("Como é grande o meu amor por você");
+
+        // Exibindo informações dos álbuns
+        System.out.println("\n--- Informações dos Álbuns ---");
+        album1.exibirInfo();
+        album2.exibirInfo();
+
+        // Processando pagamentos e assinaturas
+        System.out.println("\n--- Pagamentos e Assinaturas ---");
+        Pagamento pagamento = new Pagamento("Cartão de Crédito", 19.90);
+        pagamento.processar();
+
+        Assinatura assinatura = new Assinatura();
+        assinatura.setTipo("Premium");
+        assinatura.setPreco(19.90);
+        assinatura.exibir();
+
+        // Avaliações e comentários
+        System.out.println("\n--- Avaliações e Comentários ---");
+        Avaliacao avaliacao = new Avaliacao("Ótima música!", 5);
+        avaliacao.avaliar();
+
+        Comentario comentario = new Comentario("Adorei esse podcast!", usuarioPremium);
+        System.out.println("Comentário de " + comentario.getUsuario().getNome() + ": " + comentario.getTexto());
+
+        // Gêneros e recomendações
+        Genero genero = new Genero("Rock");
+        System.out.println("Gênero criado: " + genero.getNome());
+        Recomendacao recomendacao = new Recomendacao("Baseado nos seus gostos musicais");
+        recomendacao.sugerir();
+
+        // Demonstração de funcionalidades específicas
+        System.out.println("\n--- Funcionalidades Específicas ---");
+        usuarioPremium.baixar("Música: Emoções");
+        usuarioGratuito.ouvirAnuncio();
+        usuarioFamilia.adicionarMembro();
+        artista.publicarConteudo();
+        narrador.narrar();
+        apresentador.apresentar();
+
+        System.out.println("\nAplicativo encerrado com sucesso!");
+    }
+}
+
